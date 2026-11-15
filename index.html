@@ -73,7 +73,8 @@
           <div class="lite-item">working with a company on sre & ai.</div>
           <div class="lite-item">exploring on-device ai acceleration across webgpu, metal, and hardware-native shaders for deep learning and generative models.</div>
           <div class="lite-item">building <a href="https://jeffasante.github.io/cellm/" target="_blank">cellm</a>, a ground-up rust llm/vlm engine for cli/ios/android; paged kv cache and multi-session concurrency for &lt;512mb ram devices. not a wrapper. <a href="https://jeffasante.github.io/cellm/wasm/index.html" target="_blank" class="demo-toggle" data-caption="cellm compiled to wasm, running a model entirely in your browser.">demo</a></div>
-       
+          <div class="lite-item">giving cellm a voice: streaming speech recognition (chunked transducer, partial text as you talk), voice activity detection with hysteresis, speaker-turn segmentation, text-to-speech with voice cloning, and audio-conditioned llm generation. same push/finish streaming api across rust, swift and kotlin.</div>
+          <div class="lite-item">running an on-device ai delivery platform end to end: encrypted model artifacts, signed runtime leases, resumable streaming downloads, telemetry, and swift/kotlin/react-native sdks for third-party developers.</div>
         </section>
 
         <section class="lite-section">
@@ -148,7 +149,8 @@
             <a href="https://huggingface.co/jeffasante" target="_blank">hugging face</a>, 
             <a href="https://stackoverflow.com/users/13482983/jeffasante" target="_blank">stack-overflow</a>, 
             <a href="https://www.linkedin.com/in/jeffrey-asante-a69440231/" target="_blank">linkedin</a>, 
-            <a href="mailto:jeffaoduro@gmail.com">email</a>
+            <a href="mailto:jeffaoduro@gmail.com">email</a>, 
+            <a href="#" id="lite-cv-link">cv</a>
           </div>
         </section>
 
@@ -226,8 +228,8 @@
           <strong>Frameworks:</strong> FLUTTER, REACT NATIVE, PYTORCH, TENSORFLOW, JAX
         </p>
         <p class="skill-list">
-          <strong>Specializations:</strong> WEBASSEMBLY, NLP, COMPUTER VISION, DEEP LEARNING, REINFORCEMENT LEARNING,
-          SIGNAL PROCESSING, DATA SCIENCE, DATA ANALYSIS, SOFTWARE ARCHITECTURE, MOBILE/WEB DEVELOPMENT, GAME DEVELOPMENT, CLOUD
+          <strong>Specializations:</strong> ON-DEVICE INFERENCE RUNTIMES, SPEECH (STREAMING ASR, VAD, TTS), QUANTIZATION, GPU/METAL/VULKAN KERNELS, WEBASSEMBLY, NLP, COMPUTER VISION, DEEP LEARNING, REINFORCEMENT LEARNING,
+          SIGNAL PROCESSING, DATA SCIENCE, SOFTWARE ARCHITECTURE, MOBILE/WEB DEVELOPMENT, SRE & OBSERVABILITY, CLOUD
           COMPUTING, CI/CD, DATA STRUCTURES & ALGORITHMS
         </p>
       </section>
@@ -236,6 +238,18 @@
       <section id="experience">
         <h2 class="section-title">Experience</h2>
         <div class="item-list">
+          <div class="item">
+            <div class="item-header">
+              <h3>Founding Engineer / On-device AI Platform (stealth)</h3>
+              <span>MAR 2026 - PRESENT</span>
+            </div>
+            <ul>
+              <li>Sole author of cellm, a ~147k-line Rust inference runtime (LLM, VLM, speech) with CPU, Metal, Vulkan and WebAssembly backends, a paged KV cache and multi-session scheduling for sub-512MB devices</li>
+              <li>Built the speech stack from the graph up: streaming transducer ASR with partial results per chunk, Silero-class VAD with hysteresis, speaker-turn segmentation, Whisper, and TTS with voice cloning; parity-tested against reference implementations and quantised to int8/int4 with measured accuracy</li>
+              <li>Designed a single push/finish streaming API exposed over a C ABI to Swift and Kotlin, so microphone audio flows through VAD, ASR and tagging with no whole-utterance wait</li>
+              <li>Own a developer-facing delivery platform (Next.js, Postgres): model resolution API, AES-GCM encrypted artifacts, Ed25519-signed runtime leases, resumable downloads, telemetry, rate limiting and a 199-test security suite; deploy and operate it on a VPS</li>
+            </ul>
+          </div>
           <div class="item">
             <div class="item-header">
               <h3>Software Engineer (AI + ML) / Mobobi LLC</h3>
@@ -570,85 +584,36 @@
     </div>
   </div>
 
-  <!-- CV Modal Structure -->
+  <!-- CV: full-page view, same layout as a Read (track list left, document centre) -->
   <div id="cv-modal" class="modal" aria-hidden="true">
     <div class="modal-overlay"></div>
-    <div class="modal-content cv-modal-content" role="dialog" aria-modal="true" aria-labelledby="cv-modal-title">
-      <button class="modal-close-button" type="button" aria-label="Close">×</button>
-      <h2 id="cv-modal-title">Select Professional Track</h2>
-      <div class="cv-options">
-        <div class="cv-option">
-          <span class="cv-name">Software Engineer</span>
-          <div class="cv-actions">
-            <button class="cv-action-btn preview" data-type="software-engineer">Preview</button>
-            <button class="cv-action-btn print" data-type="software-engineer">Print</button>
-          </div>
-        </div>
-        <div class="cv-option">
-          <span class="cv-name">Data Scientist</span>
-          <div class="cv-actions">
-            <button class="cv-action-btn preview" data-type="data-science">Preview</button>
-            <button class="cv-action-btn print" data-type="data-science">Print</button>
-          </div>
-        </div>
-        <div class="cv-option">
-          <span class="cv-name">Data Engineer</span>
-          <div class="cv-actions">
-            <button class="cv-action-btn preview" data-type="data-engineering">Preview</button>
-            <button class="cv-action-btn print" data-type="data-engineering">Print</button>
-          </div>
-        </div>
-        <div class="cv-option">
-          <span class="cv-name">AI Engineer</span>
-          <div class="cv-actions">
-            <button class="cv-action-btn preview" data-type="ai-engineer">Preview</button>
-            <button class="cv-action-btn print" data-type="ai-engineer">Print</button>
-          </div>
-        </div>
-        <div class="cv-option">
-          <span class="cv-name">AI/ML Software Engineer</span>
-          <div class="cv-actions">
-            <button class="cv-action-btn preview" data-type="ai-ml-software">Preview</button>
-            <button class="cv-action-btn print" data-type="ai-ml-software">Print</button>
-          </div>
-        </div>
-        <div class="cv-option">
-          <span class="cv-name">Mobile App Developer</span>
-          <div class="cv-actions">
-            <button class="cv-action-btn preview" data-type="mobile-developer">Preview</button>
-            <button class="cv-action-btn print" data-type="mobile-developer">Print</button>
-          </div>
-        </div>
-        <div class="cv-option">
-          <span class="cv-name">Web App Developer</span>
-          <div class="cv-actions">
-            <button class="cv-action-btn preview" data-type="web-developer">Preview</button>
-            <button class="cv-action-btn print" data-type="web-developer">Print</button>
-          </div>
-        </div>
-        <div class="cv-option">
-          <span class="cv-name">Backend Developer</span>
-          <div class="cv-actions">
-            <button class="cv-action-btn preview" data-type="backend-developer">Preview</button>
-            <button class="cv-action-btn print" data-type="backend-developer">Print</button>
-          </div>
-        </div>
+    <div class="modal-content cv-page" role="dialog" aria-modal="true" aria-labelledby="cv-page-title">
+      <div class="cv-page-header">
+        <button class="modal-close-button" type="button" aria-label="Close">×</button>
       </div>
-    </div>
-  </div>
-
-  <!-- CV Preview Modal -->
-  <div id="cv-preview-modal" class="modal" aria-hidden="true">
-    <div class="modal-overlay"></div>
-    <div class="modal-content cv-preview-modal-content" role="dialog" aria-modal="true" aria-labelledby="cv-preview-title">
-      <button class="modal-close-button" type="button" aria-label="Close">×</button>
-      <div class="cv-preview-header">
-        <h2 id="cv-preview-title">CV Preview</h2>
-        <button id="cv-preview-print" class="action-button">Print CV</button>
+      <div id="cv-tracks" class="cv-tracks" role="navigation" aria-label="CV tracks">
+        <p class="cv-tracks-title">tracks</p>
+        <ul>
+          <li><a href="#" data-type="software-engineer">software engineer</a></li>
+          <li><a href="#" data-type="ai-engineer">ai engineer</a></li>
+          <li><a href="#" data-type="ai-ml-software">ai/ml software engineer</a></li>
+          <li><a href="#" data-type="data-science">data scientist</a></li>
+          <li><a href="#" data-type="data-engineering">data engineer</a></li>
+          <li><a href="#" data-type="mobile-developer">mobile app developer</a></li>
+          <li><a href="#" data-type="web-developer">web app developer</a></li>
+          <li><a href="#" data-type="backend-developer">backend developer</a></li>
+        </ul>
       </div>
-      <div id="cv-preview-content" class="cv-preview-body">
-        <!-- CV content will be rendered here -->
-      </div>
+      <article class="cv-article">
+        <div class="cv-article-header">
+          <h2 id="cv-page-title">jeffrey asante</h2>
+          <span id="cv-preview-title" class="cv-article-track"></span>
+          <a href="#" id="cv-preview-print" class="cv-print-link">print</a>
+        </div>
+        <div id="cv-preview-content" class="cv-preview-body">
+          <!-- CV content will be rendered here -->
+        </div>
+      </article>
     </div>
   </div>
 
@@ -817,16 +782,25 @@
       return latexLoadPromise;
     };
 
-    // --- CV Modal Functionality ---
+    // --- CV page (opens like a Read: full page, tracks on the left) ---
     const cvModal = document.getElementById("cv-modal");
     const cvButton = document.getElementById("cv-button");
     const cvCloseButton = cvModal.querySelector(".modal-close-button");
     const cvOverlay = cvModal.querySelector(".modal-overlay");
+    const DEFAULT_CV_TRACK = 'ai-engineer';
 
-    const openCvModal = () => openDialog(cvModal, cvButton);
+    const openCvModal = (triggerEl) => {
+      openDialog(cvModal, triggerEl || cvButton);
+      cvModal.querySelector('.cv-page').scrollTop = 0;
+      generateCvPreview(DEFAULT_CV_TRACK);
+    };
     const closeCvModal = () => closeDialog(cvModal);
 
-    cvButton.addEventListener("click", () => openCvModal());
+    cvButton.addEventListener("click", () => openCvModal(cvButton));
+    document.getElementById("lite-cv-link").addEventListener("click", (e) => {
+      e.preventDefault();
+      openCvModal(e.currentTarget);
+    });
     cvCloseButton.addEventListener("click", () => closeCvModal());
     cvOverlay.addEventListener("click", () => closeCvModal());
 
@@ -978,6 +952,18 @@
           frameworks: ['PyTorch', 'TensorFlow Lite', 'ONNX', 'CoreML'],
         },
         experience: [
+          {
+            company: 'On-device AI Platform (stealth)',
+            role: 'Founding Engineer',
+            date: 'Mar 2026 - Present',
+            tags: ['Rust', 'Metal', 'Vulkan', 'WASM', 'Swift', 'Kotlin'],
+            bullets: [
+              'Sole author of cellm, a ~147k-line Rust inference runtime for LLM, VLM and speech with CPU, Metal, Vulkan and WebAssembly backends, a paged KV cache and multi-session scheduling for sub-512MB devices',
+              'Built a streaming speech stack: chunked transducer ASR with partial results, VAD with hysteresis, speaker-turn segmentation, Whisper, and TTS with voice cloning, parity-tested and quantised to int8/int4 with measured accuracy',
+              'Exposed one push/finish streaming API over a C ABI to Swift and Kotlin, so live microphone audio flows through VAD and ASR with no whole-utterance wait',
+              'Own a developer-facing delivery platform: model resolution API, encrypted artifacts, signed runtime leases, resumable downloads, telemetry, and a 199-test security suite, deployed and operated on a VPS',
+            ]
+          },
           {
             company: 'Independent Developer',
             role: 'Published Apps',
@@ -1194,43 +1180,56 @@
     // Store fetched projects for CV preview
     let cachedProjects = [];
 
-    // CV Preview Modal Elements
-    const cvPreviewModal = document.getElementById('cv-preview-modal');
     const cvPreviewContent = document.getElementById('cv-preview-content');
     const cvPreviewTitle = document.getElementById('cv-preview-title');
-    const cvPreviewCloseButton = cvPreviewModal.querySelector('.modal-close-button');
-    const cvPreviewOverlay = cvPreviewModal.querySelector('.modal-overlay');
     const cvPreviewPrintButton = document.getElementById('cv-preview-print');
-
-    const openCvPreviewModal = (triggerEl) => openDialog(cvPreviewModal, triggerEl);
-    const closeCvPreviewModal = () => closeDialog(cvPreviewModal);
-
-    cvPreviewCloseButton.addEventListener('click', () => closeCvPreviewModal());
-    cvPreviewOverlay.addEventListener('click', () => closeCvPreviewModal());
+    const cvTracks = document.getElementById('cv-tracks');
 
     let currentPreviewType = null;
+
+    // One stylesheet for the on-page preview and the printed PDF: the lite homepage, on paper.
+    const cvLiteCss = `
+      .cv-lite { font-family: "Inter", -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 14px; line-height: 20px; font-weight: 460; letter-spacing: -0.00563rem; color: #111; text-transform: lowercase; -webkit-font-smoothing: antialiased; }
+      .cv-lite-head { margin-bottom: 2.5rem; }
+      .cv-lite-name { font-weight: 500; }
+      .cv-lite-sub { color: rgba(0, 0, 0, 0.4); }
+      .cv-lite-section { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 2.25rem; }
+      .cv-lite-section:last-child { margin-bottom: 0; }
+      .cv-lite-label { color: rgba(0, 0, 0, 0.4); padding-bottom: 0.5rem; margin-bottom: 0.25rem; border-bottom: 1px solid #ebebeb; }
+      .cv-lite-item b { font-weight: 500; }
+      .cv-lite a { color: inherit; text-decoration: none; border-bottom: 1px solid #d9d9d9; }
+      .cv-lite-entry { break-inside: avoid; margin-bottom: 0.4rem; }
+      .cv-lite-entry:last-child { margin-bottom: 0; }
+      .cv-lite-row { display: flex; justify-content: space-between; align-items: baseline; gap: 1.5rem; }
+      .cv-lite-date { flex-shrink: 0; color: rgba(0, 0, 0, 0.4); white-space: nowrap; }
+      .cv-lite-bullets { list-style: none; margin: 0.35rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 0.3rem; }
+      .cv-lite-bullets li { position: relative; padding-left: 1rem; }
+      .cv-lite-bullets li::before { content: "\\2013"; position: absolute; left: 0; color: rgba(0, 0, 0, 0.4); }
+    `;
+    const cvLiteStyle = document.createElement('style');
+    cvLiteStyle.textContent = cvLiteCss + ' #cv-preview-content .cv-print-only { display: none; }';
+    document.head.appendChild(cvLiteStyle);
 
     const generateCvPreview = async (type) => {
       const persona = personas[type];
       if (!persona) return;
 
       currentPreviewType = type;
-      cvPreviewTitle.textContent = `${persona.title}`;
-      cvPreviewContent.innerHTML = '<p class="loading-text">Building specialized CV...</p>';
+      cvPreviewTitle.textContent = persona.title.toLowerCase();
+      cvTracks.querySelectorAll('a').forEach(a => a.classList.toggle('is-active', a.dataset.type === type));
+      cvPreviewContent.innerHTML = '<div class="cv-lite"><div class="cv-lite-sub">building cv...</div></div>';
 
       // Build experience HTML from persona data
       let experienceHtml = '';
       persona.experience.forEach(exp => {
-        const tagsHtml = exp.tags.map(t => `<span class="cv-tech-tag">${t}</span>`).join('');
         const bulletsHtml = exp.bullets.map(b => `<li>${b}</li>`).join('');
         experienceHtml += `
-          <div class="cv-preview-item">
-            <div class="cv-preview-item-header">
-              <strong>${exp.company}, <span style="font-weight:400">${exp.role}</span></strong>
-              <span>${exp.date}</span>
+          <div class="cv-lite-item cv-lite-entry">
+            <div class="cv-lite-row">
+              <span><b>${exp.role}</b>, ${exp.company} &middot; ${exp.tags.join(', ')}</span>
+              <span class="cv-lite-date">${exp.date}</span>
             </div>
-            <div class="cv-tech-tags">${tagsHtml}</div>
-            <ul>${bulletsHtml}</ul>
+            <ul class="cv-lite-bullets">${bulletsHtml}</ul>
           </div>
         `;
       });
@@ -1244,12 +1243,7 @@
         const title = item.querySelector('h3')?.textContent || '';
         const description = item.querySelector('p')?.textContent || '';
         educationHtml += `
-          <div class="cv-preview-item">
-            <div class="cv-preview-item-header">
-              <strong>${title}</strong>
-            </div>
-            <p>${description}</p>
-          </div>
+          <div class="cv-lite-item cv-lite-entry"><b>${title}</b> &mdash; ${description}</div>
         `;
       });
 
@@ -1279,120 +1273,74 @@
 
       let projectsHtml = '';
       filteredProjects.forEach(repo => {
-        const desc = repo.description || 'No description available.';
-        const lang = repo.language || '';
-        const tagsHtml = lang ? `<div class="cv-tech-tags"><span class="cv-tech-tag">${lang}</span></div>` : '';
+        const desc = repo.description || 'no description available.';
+        const lang = repo.language ? ` &middot; ${repo.language}` : '';
         projectsHtml += `
-          <div class="cv-preview-item">
-            <div class="cv-preview-item-header">
-              <strong>${repo.name}</strong>
-            </div>
-            ${tagsHtml}
-            <p>${desc}</p>
-          </div>
+          <div class="cv-lite-item cv-lite-entry"><a href="${repo.html_url}">${repo.name}</a>${lang} &mdash; ${desc}</div>
         `;
       });
 
-      // Skills as tag pills
-      const langTags = persona.skills.languages.map(s => `<span class="cv-tech-tag">${s}</span>`).join('');
-      const fwTags = persona.skills.frameworks.map(s => `<span class="cv-tech-tag">${s}</span>`).join('');
+      const langList = persona.skills.languages.join(', ');
+      const fwList = persona.skills.frameworks.join(', ');
 
-      // Build preview HTML - matching reference layout
+      // Same rhythm as the lite homepage: label, hairline, plain rows.
       cvPreviewContent.innerHTML = `
-        <div class="cv-preview-header-section">
-          <h1>Jeffrey Asante</h1>
-          <p class="cv-preview-contact">jeffaoduro@gmail.com | <a href="https://github.com/jeffasante" target="_blank">GitHub</a></p>
-        </div>
+        <div class="cv-lite">
+          <div class="cv-lite-head">
+            <div class="cv-lite-name cv-print-only">jeffrey asante</div>
+            <div class="cv-lite-sub cv-print-only">${persona.title.toLowerCase()}</div>
+            <div class="cv-lite-sub"><a href="mailto:jeffaoduro@gmail.com">jeffaoduro@gmail.com</a>, <a href="https://github.com/jeffasante">github.com/jeffasante</a>, <a href="https://jeffasante.github.io">jeffasante.github.io</a></div>
+          </div>
 
-        <div class="cv-preview-section">
-          <h3>Employment history</h3>
-          ${experienceHtml || '<p>Detailed experience available upon request.</p>'}
-        </div>
+          <div class="cv-lite-section">
+            <div class="cv-lite-label">experience</div>
+            ${experienceHtml || '<div class="cv-lite-item">detailed experience available upon request.</div>'}
+          </div>
 
-        <div class="cv-preview-section">
-          <h3>Education</h3>
-          ${educationHtml || '<p>Detailed education available upon request.</p>'}
-        </div>
+          <div class="cv-lite-section">
+            <div class="cv-lite-label">projects</div>
+            ${projectsHtml || '<div class="cv-lite-item">see github.com/jeffasante.</div>'}
+          </div>
 
-        <div class="cv-preview-section">
-          <h3>Projects</h3>
-          ${projectsHtml || '<p>Loading latest project data...</p>'}
-        </div>
+          <div class="cv-lite-section">
+            <div class="cv-lite-label">education</div>
+            ${educationHtml || '<div class="cv-lite-item">detailed education available upon request.</div>'}
+          </div>
 
-        <div class="cv-preview-section">
-          <h3>Skills</h3>
-          <p style="margin-bottom: 0.3rem;"><strong>Languages</strong></p>
-          <div class="cv-tech-tags" style="margin-bottom: 0.8rem;">${langTags}</div>
-          <p style="margin-bottom: 0.3rem;"><strong>Frameworks & Tools</strong></p>
-          <div class="cv-tech-tags">${fwTags}</div>
-        </div>
+          <div class="cv-lite-section">
+            <div class="cv-lite-label">skills</div>
+            <div class="cv-lite-item"><b>languages</b> &mdash; ${langList}</div>
+            <div class="cv-lite-item"><b>frameworks &amp; tools</b> &mdash; ${fwList}</div>
+          </div>
 
-        <div class="cv-preview-section">
-          <h3>Additional information</h3>
-          <p class="cv-additional-info"><strong>Interests:</strong> Music production (guitar, piano, production), open-source development, on-device AI, low-resource language technology, mobile app design, puzzle games</p>
-          <p class="cv-additional-info"><strong>Published Apps:</strong> 11+ apps on iOS/macOS App Store including Found (immersive browser), focusblur (productivity), Tapes (audio workspace), BigSpender Budget (finance), Cue (movie recommendations), Stash (productivity), idX (AI inventory)</p>
-
-
+          <div class="cv-lite-section">
+            <div class="cv-lite-label">more</div>
+            <div class="cv-lite-item"><b>published apps</b> &mdash; 11+ apps on the ios/macos app store including found (immersive browser), focusblur (productivity), tapes (audio workspace), bigspender budget (finance), cue (movie recommendations), stash (productivity), idx (ai inventory)</div>
+            <div class="cv-lite-item"><b>interests</b> &mdash; music production (guitar, piano), open-source development, on-device ai, low-resource language technology, mobile app design, puzzle games</div>
+          </div>
         </div>
       `;
     };
 
-    cvPreviewPrintButton.addEventListener('click', () => {
+    cvPreviewPrintButton.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (!currentPreviewType) return;
       const printWindow = window.open('', '_blank');
       printWindow.document.write(`
         <!DOCTYPE html>
         <html>
         <head>
           <title>${personas[currentPreviewType]?.title || 'CV'} - Jeffrey Asante</title>
+          <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" rel="stylesheet">
           <style>
-            @page { 
-              size: A4; 
-              margin: 15mm 20mm; 
-            }
+            @page { size: A4; margin: 18mm 20mm; }
             * { box-sizing: border-box; margin: 0; padding: 0; }
-            body { 
-              font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif; 
-              font-size: 9pt; 
-              line-height: 1.5; 
-              color: #1a1a1a; 
-              max-width: 100%; 
-              padding: 0;
-              background: #fff;
-            }
-            h1 { font-size: 22pt; margin-bottom: 0; font-weight: 700; letter-spacing: -0.02em; color: #1a1a1a; line-height: 1; }
-            h3 { 
-              font-size: 12pt; 
-              font-weight: 700;
-              border-bottom: 1px solid #ddd; 
-              padding-bottom: 3px; 
-              margin: 16px 0 8px 0;
-              color: #1a1a1a;
-            }
-            .cv-preview-header-section { 
-              display: flex;
-              justify-content: space-between;
-              align-items: flex-start;
-              padding-bottom: 12px; 
-              margin-bottom: 0;
-            }
-            .cv-preview-contact { font-size: 8.5pt; color: #555; text-align: right; line-height: 1.6; }
-            .cv-preview-contact a { color: #555; text-decoration: none; }
-            .cv-preview-section { margin-bottom: 8px; }
-            .cv-preview-section p { font-size: 9pt; line-height: 1.5; margin: 3px 0; color: #333; }
-            .cv-preview-section strong { font-weight: 600; color: #1a1a1a; }
-            .cv-preview-item { margin-bottom: 10px; }
-            .cv-preview-item-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2px; }
-            .cv-preview-item-header strong { font-size: 10pt; font-weight: 700; color: #1a1a1a; }
-            .cv-preview-item-header span { font-size: 8.5pt; color: #555; font-weight: 400; }
-            .cv-preview-item p { font-size: 9pt; color: #444; margin: 0; line-height: 1.4; }
-            .cv-tech-tags { display: flex; flex-wrap: wrap; gap: 3px; margin-bottom: 4px; }
-            .cv-tech-tag { font-size: 7pt; font-weight: 500; color: #1a1a1a; background: #f0f0f0; padding: 1px 5px; border-radius: 2px; }
-            .cv-preview-item ul { list-style: disc; padding-left: 14px; margin: 3px 0 0 0; }
-            .cv-preview-item ul li { font-size: 9pt; color: #444; line-height: 1.45; margin-bottom: 2px; }
-            .cv-additional-info { font-size: 9pt; color: #444; line-height: 1.5; }
-            @media print {
-              body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-            }
+            body { background: #fff; }
+            ${cvLiteCss}
+            .cv-lite { font-size: 10pt; line-height: 14.5pt; }
+            .cv-lite-head { margin-bottom: 1.6rem; }
+            .cv-lite-section { margin-bottom: 1.4rem; }
+            @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
           </style>
         </head>
         <body>
@@ -1402,28 +1350,17 @@
       `);
       printWindow.document.close();
       printWindow.focus();
-      setTimeout(() => { printWindow.print(); printWindow.close(); }, 250);
+      const fontsReady = printWindow.document.fonts ? printWindow.document.fonts.ready : Promise.resolve();
+      Promise.race([fontsReady, new Promise(r => setTimeout(r, 1500))])
+        .then(() => { printWindow.print(); printWindow.close(); });
     });
 
-    // Use event delegation for CV actions
-    cvModal.addEventListener('click', async (e) => {
-      if (e.target.classList.contains('cv-action-btn')) {
-        const triggerEl = e.target;
-        const type = e.target.dataset.type;
-        const isPreview = e.target.classList.contains('preview');
-
-        closeCvModal();
-
-        if (isPreview) {
-          openCvPreviewModal(triggerEl);
-          await generateCvPreview(type);
-        } else {
-          // Direct print
-          openCvPreviewModal(triggerEl);
-          await generateCvPreview(type);
-          setTimeout(() => cvPreviewPrintButton.click(), 500);
-        }
-      }
+    cvTracks.addEventListener('click', (e) => {
+      const link = e.target.closest('a[data-type]');
+      if (!link) return;
+      e.preventDefault();
+      cvModal.querySelector('.cv-page').scrollTop = 0;
+      generateCvPreview(link.dataset.type);
     });
 
     // --- GitHub Projects Modal Functionality ---

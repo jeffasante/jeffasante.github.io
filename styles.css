@@ -881,11 +881,6 @@ body.modal-open {
   opacity: 0.5;
 }
 
-.cv-preview-modal-content .modal-close-button {
-  top: 1.6rem;
-  right: 1.5rem;
-}
-
 .modal-project-list .item-header {
   margin-bottom: 0.4rem;
 }
@@ -990,329 +985,239 @@ body.modal-open {
   border-radius: 0.5rem;
 }
 
-/* --- CV Selection Modal --- */
-.cv-modal-content {
-  max-width: 450px;
+/* --- CV page (same frame as a Read: full page, tracks on the left) --- */
+#cv-modal .modal-overlay {
+  display: none;
 }
 
-.cv-options {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  margin-top: 1rem;
+#cv-modal .cv-page {
+  position: fixed !important;
+  inset: 0;
+  width: 100% !important;
+  max-width: none !important;
+  height: 100% !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 5rem 1rem 6rem !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  background-color: #fdfdfc !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 460;
+  letter-spacing: -0.00563rem;
+  color: #111;
 }
 
-.cv-option {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1.2rem;
-  border: 1px dashed var(--border-color); /* Dashed border */
-  border-radius: var(--card-radius);
-  transition: all 0.2s ease;
-  letter-spacing: -0.01em;
-  background: transparent;
+.cv-page::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5rem;
+  background: linear-gradient(#fdfdfc 40%, rgba(253, 253, 252, 0));
+  pointer-events: none;
+  z-index: 2;
 }
 
-.cv-option:hover {
-  border-color: var(--accent-color);
-}
-
-.cv-name {
-  font-size: 0.95rem;
-  font-weight: 500;
-  color: var(--text-color);
-}
-
-.cv-actions {
-  display: flex;
-  gap: 0.5rem;
-}
-
-.cv-action-btn {
-  font-family: var(--main-font);
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 0.4rem 1rem;
-  border-radius: var(--pill-radius);
-  cursor: pointer;
-  border: 1px dashed var(--border-color);
-  background: transparent;
-  font-weight: 700;
-  transition: all 0.2s ease;
-  color: var(--muted-text-color);
-}
-
-.cv-action-btn.preview:hover {
-  background-color: var(--accent-color);
-  color: #fff;
-  border-style: solid;
-  border-color: var(--accent-color);
-}
-
-.cv-action-btn.print {
-  background-color: transparent;
-  color: var(--text-color);
-  border: 1px solid var(--accent-color);
-}
-
-.cv-action-btn.print:hover {
-  background-color: var(--accent-color);
-  color: #fff;
-}
-
-/* --- CV Preview Modal --- */
-.cv-preview-modal-content {
-  max-width: 900px;
-  max-height: 90vh;
-  padding: 0;
-}
-
-.cv-preview-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1.2rem 4.5rem 1.2rem 2.5rem;
-  border-bottom: 1px dashed var(--border-color);
-  background: var(--background-color);
-}
-
-.cv-preview-header h2 {
-  font-size: 0.9rem;
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  font-weight: 600;
+.cv-page-header {
   margin: 0;
 }
 
-.cv-preview-body {
-  padding: 3rem;
-  max-height: calc(90vh - 80px);
-  overflow-y: auto;
-  background: #fff;
-  color: #1a1a1a;
+.cv-page .modal-close-button {
+  position: fixed !important;
+  top: 5rem !important;
+  right: 5rem !important;
+  z-index: 3;
+  font-family: inherit;
+  font-size: 1.25rem;
+  line-height: 28px;
+  color: rgba(0, 0, 0, 0.4);
+  transition: color 0.1s;
 }
 
-/* CV Header — left-aligned name, contact right */
-.cv-preview-header-section {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  border-bottom: none;
-  padding-bottom: 1.5rem;
-  margin-bottom: 0;
-  text-align: left;
-}
-
-.cv-preview-header-section h1 {
-  font-size: 2rem;
-  font-weight: 700;
-  margin-bottom: 0;
-  letter-spacing: -0.02em;
-  color: #1a1a1a;
-  line-height: 1;
-}
-
-.cv-preview-contact {
-  font-size: 0.8rem;
-  color: #555;
-  margin-top: 0;
-  text-align: right;
-  line-height: 1.6;
-}
-
-.cv-preview-contact a {
-  color: #555;
-  text-decoration: none;
-}
-
-.cv-preview-contact a:hover {
-  text-decoration: underline;
-}
-
-/* Section headers — bold, with thin underline */
-.cv-preview-section {
-  margin-bottom: 1.2rem;
-  padding-bottom: 0;
-  border-bottom: none;
-}
-
-.cv-preview-section:last-child {
-  border-bottom: none;
-}
-
-.cv-preview-section h3 {
-  font-size: 1.15rem;
-  text-transform: none;
-  letter-spacing: -0.01em;
-  font-weight: 700;
-  margin-bottom: 0.8rem;
-  padding-bottom: 0.4rem;
-  border-bottom: 1px solid #ddd;
-  color: #1a1a1a;
+.cv-page .modal-close-button:hover {
+  color: rgba(0, 0, 0, 0.8);
   opacity: 1;
 }
 
-.cv-preview-section p {
-  font-size: 0.85rem;
-  line-height: 1.6;
-  margin-bottom: 0.4rem;
-  color: #333;
+.cv-tracks {
+  position: fixed;
+  top: 5rem;
+  left: 5rem;
+  z-index: 3;
+  max-width: 11rem;
 }
 
-.cv-preview-section strong {
-  font-weight: 600;
-  color: #1a1a1a;
-}
-
-/* Experience / Project items */
-.cv-preview-item {
-  margin-bottom: 1.2rem;
-  padding-bottom: 0;
-  border-bottom: none;
-}
-
-.cv-preview-item:last-child {
-  border-bottom: none;
-  margin-bottom: 0;
-}
-
-.cv-preview-item-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin-bottom: 0.3rem;
-}
-
-.cv-preview-item-header strong {
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: #1a1a1a;
-}
-
-.cv-preview-item-header span {
-  font-size: 0.8rem;
-  color: #555;
-  text-transform: none;
-  letter-spacing: 0;
-  font-weight: 400;
-  white-space: nowrap;
-}
-
-.cv-preview-item p {
-  font-size: 0.82rem;
-  color: #444;
+.cv-tracks-title {
   margin: 0;
-  line-height: 1.55;
+  padding-bottom: 1rem;
+  font-size: 13px;
+  line-height: 1.2;
+  color: rgba(18, 18, 18, 0.4);
 }
 
-/* Tech tag pills */
-.cv-tech-tags {
+.cv-tracks ul {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-  margin-bottom: 0.6rem;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.cv-tech-tag {
-  font-size: 0.65rem;
+.cv-tracks a {
+  display: block;
+  font-size: 13px;
+  line-height: 1.2;
+  color: rgba(18, 18, 18, 0.4);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.cv-tracks a:hover,
+.cv-tracks a.is-active {
+  color: rgba(18, 18, 18, 0.8);
+}
+
+.cv-article {
+  max-width: 550px;
+  margin: 0 auto;
+}
+
+.cv-article-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-bottom: 2rem;
+}
+
+.cv-article-header h2 {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
   font-weight: 500;
-  color: #1a1a1a;
-  background: #f0f0f0;
-  padding: 0.2rem 0.55rem;
-  border-radius: 3px;
-  letter-spacing: 0;
-  line-height: 1.4;
+  letter-spacing: -0.00563rem;
+  text-transform: lowercase;
+  color: #111;
 }
 
-/* Bullet list for experience achievements */
-.cv-preview-item ul {
-  list-style: disc;
-  padding-left: 1.3rem;
-  margin: 0.4rem 0 0 0;
+.cv-article-track {
+  color: rgba(0, 0, 0, 0.4);
 }
 
-.cv-preview-item ul li {
-  font-size: 0.82rem;
-  color: #444;
-  line-height: 1.55;
-  margin-bottom: 0.3rem;
+.cv-print-link {
+  align-self: flex-start;
+  color: rgba(0, 0, 0, 0.4);
+  text-decoration: none;
+  transition: color 0.1s;
 }
 
-.cv-preview-item ul li:last-child {
-  margin-bottom: 0;
+.cv-print-link:hover {
+  color: #111;
 }
 
-/* Subtitle (role line under company) */
-.cv-preview-subtitle {
-  font-size: 0.82rem;
-  color: #555;
-  margin: 0;
-  font-weight: 400;
+.cv-preview-body {
+  padding: 0;
+  overflow: visible;
+  background: transparent;
+  color: inherit;
 }
 
-/* Additional info section */
-.cv-additional-info {
-  font-size: 0.82rem;
-  color: #444;
-  line-height: 1.6;
-}
-
-/* CV Modal Mobile Refinements */
-@media (max-width: 600px) {
-  .cv-modal-content {
-    padding: 2rem 1.5rem;
+@media (max-width: 1080px) {
+  .cv-tracks {
+    position: static;
+    max-width: 550px;
+    margin: 0 auto 2.5rem;
   }
 
-  .cv-option {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.8rem;
-    padding: 1.2rem;
+  .cv-tracks ul {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
   }
 
-  .cv-actions {
-    width: 100%;
-    justify-content: flex-start;
-    gap: 0.8rem;
+  .cv-tracks-title {
+    display: none;
   }
 
-  .cv-action-btn {
-    flex: 1;
-    text-align: center;
-    padding: 0.6rem 0;
-    font-size: 0.65rem;
+  .cv-page-header {
+    display: flex;
+    justify-content: flex-end;
+    max-width: 550px;
+    margin: 0 auto;
+    padding-bottom: 2rem;
   }
 
-  .cv-preview-header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1rem;
-    padding: 1.2rem;
-  }
-
-  .cv-preview-header h2 {
-    font-size: 0.75rem;
-  }
-
-  .cv-preview-body {
-    padding: 1.2rem;
-  }
-
-  .cv-preview-header-section {
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-
-  .cv-preview-header-section h1 {
-    font-size: 1.4rem;
-  }
-
-  .cv-preview-contact {
-    text-align: left;
+  .cv-page .modal-close-button {
+    position: static !important;
   }
 }
+
+@media (max-width: 768px) {
+  .cv-page {
+    padding: 2rem 1.5rem 4rem !important;
+  }
+
+  .cv-page::before {
+    height: 2rem;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  #cv-modal .cv-page {
+    background-color: #111110 !important;
+    color: #ededec;
+  }
+
+  .cv-page::before {
+    background: linear-gradient(#111110 40%, rgba(17, 17, 16, 0));
+  }
+
+  .cv-article-header h2,
+  .cv-print-link:hover,
+  .cv-page .modal-close-button:hover {
+    color: #ededec;
+  }
+
+  .cv-article-track,
+  .cv-print-link,
+  .cv-page .modal-close-button,
+  .cv-tracks-title,
+  .cv-tracks a {
+    color: rgba(255, 255, 255, 0.45);
+  }
+
+  .cv-tracks a:hover,
+  .cv-tracks a.is-active {
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .cv-page .cv-lite {
+    color: #ededec;
+  }
+
+  .cv-page .cv-lite-sub,
+  .cv-page .cv-lite-label,
+  .cv-page .cv-lite-date,
+  .cv-page .cv-lite-bullets li::before {
+    color: rgba(255, 255, 255, 0.45);
+  }
+
+  .cv-page .cv-lite-label {
+    border-bottom-color: #222221;
+  }
+
+  .cv-page .cv-lite a {
+    border-bottom-color: #3a3a39;
+  }
+}
+
 
 /* --- README Modal Specific Styles --- */
 .readme-modal-content {
