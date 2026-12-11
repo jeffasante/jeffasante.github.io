@@ -70,7 +70,32 @@
       <div id="lite-content">
         <section class="lite-section">
           <div class="lite-label">now</div>
-          <div class="lite-item">working with a company on sre & ai.</div>
+          <details class="lite-item now-tree">
+            <summary>working with a company on sre &amp; ai.</summary>
+            <div class="now-branch">
+              <details open>
+                <summary>platform</summary>
+                <p>built an internal observability platform, a shared place for teams to see how their systems are doing.</p>
+              </details>
+              <details>
+                <summary>reliability</summary>
+                <p>using that visibility to spot problems and keep systems running.</p>
+              </details>
+              <details>
+                <summary>infrastructure</summary>
+                <div class="now-branch">
+                  <details>
+                    <summary>servers</summary>
+                    <p>provisioning with the sysadmin team.</p>
+                  </details>
+                  <details>
+                    <summary>data center</summary>
+                    <p>hardware, racks, network design and capacity.</p>
+                  </details>
+                </div>
+              </details>
+            </div>
+          </details>
           <div class="lite-item">exploring on-device ai acceleration across webgpu, metal, and hardware-native shaders for deep learning and generative models.</div>
           <div class="lite-item">building <a href="https://jeffasante.github.io/cellm/" target="_blank">cellm</a>, a ground-up rust llm/vlm engine for cli/ios/android; paged kv cache and multi-session concurrency for &lt;512mb ram devices. not a wrapper. <a href="https://jeffasante.github.io/cellm/wasm/index.html" target="_blank" class="demo-toggle" data-caption="cellm compiled to wasm, running a model entirely in your browser.">demo</a></div>
           <div class="lite-item">giving cellm a voice: streaming speech recognition (chunked transducer, partial text as you talk), voice activity detection with hysteresis, speaker-turn segmentation, text-to-speech with voice cloning, and audio-conditioned llm generation. same push/finish streaming api across rust, swift and kotlin.</div>
