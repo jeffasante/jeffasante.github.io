@@ -1916,6 +1916,23 @@ body.lite-view .lite-label { position: relative; }
 .sitter.speaking .arm { visibility: hidden; }
 .sitter.speaking .arm-up { visibility: visible; }
 .sitter .doze { font-size: 12px; fill: var(--ink); stroke: none; }
+.sitter .walker { display: none; }
+.sitter .rope { stroke-width: 1.2; opacity: .6; pointer-events: none; }
+.sitter .gear { fill: var(--paper); stroke-width: 1.6; pointer-events: none; }
+.sitter .trunk { stroke-width: 9; }
+.sitter .limb-fill.trunk { stroke-width: 5.4; }
+body.lite-view section:has(.sitter.roaming) { position: relative; z-index: 1; }
+.sitter.roaming { z-index: 2; pointer-events: none; }
+.sitter.roaming .seated { display: none; }
+.sitter.roaming .walker { display: inline; }
+.sitter.roaming .walker,
+.sitter.roaming .head,
+.sitter.roaming.speaking .sitter-says { pointer-events: auto; }
+.sitter.roaming .sitter-says {
+  padding: 0 6px;
+  border-radius: 4px;
+  background: var(--paper);
+}
 .sitter.asleep .doze { visibility: visible; }
 .sitter.asleep .head { transform: rotate(16deg); transition-duration: 1s; }
 .sitter.asleep .eyes { transform: translateY(1px) scaleY(.25); }
